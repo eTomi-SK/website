@@ -5,7 +5,7 @@
     {{- $src = .RelPermalink -}}
   {{- end -}}
 {{- else if strings.HasPrefix $src "/" -}}
-  {{- $src = $src | relURL -}}
+  {{- $src = strings.TrimPrefix "/" $src | relURL -}}
 {{- end -}}
 <figure class="etomi-figure">
   <button type="button" class="figure-zoom" data-lightbox-src="{{ $src }}" data-lightbox-alt="{{ .Text }}" data-lightbox-caption="{{ .Title }}" aria-label="Zväčšiť obrázok{{ with .Text }}: {{ . }}{{ end }}">

@@ -1,7 +1,7 @@
 <div class="container header-inner">
   <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }} — Domov">
-    <img class="brand-logo logo-light" src="{{ (site.Params.logoSmallLight | default site.Params.logo | default "images/logo-small-light.svg") | relURL }}" alt="{{ site.Title }} logo" width="36" height="36">
-    <img class="brand-logo logo-dark" src="{{ (site.Params.logoSmallDark | default site.Params.logoSmallLight | default site.Params.logo | default "images/logo-small-dark.svg") | relURL }}" alt="{{ site.Title }} logo" width="36" height="36">
+    <img class="brand-logo logo-light" src="{{ (site.Params.logoSmallLight | default site.Params.logo | default "images/logo-small-light.svg") | strings.TrimPrefix "/" | relURL }}" alt="{{ site.Title }} logo" width="36" height="36">
+    <img class="brand-logo logo-dark" src="{{ (site.Params.logoSmallDark | default site.Params.logoSmallLight | default site.Params.logo | default "images/logo-small-dark.svg") | strings.TrimPrefix "/" | relURL }}" alt="{{ site.Title }} logo" width="36" height="36">
     <span class="brand-name">{{ site.Title }}</span>
   </a>
 

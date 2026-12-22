@@ -17,12 +17,12 @@
 {{- $thumbUrl := "" -}}
 {{- if and $customThumb (not (strings.HasPrefix $customThumb "http://")) (not (strings.HasPrefix $customThumb "https://")) -}}
   {{- if strings.HasPrefix $customThumb "/" -}}
-    {{- $thumbUrl = $customThumb | relURL -}}
+    {{- $thumbUrl = strings.TrimPrefix "/" $customThumb | relURL -}}
   {{- else -}}
     {{- with .Page.Resources.GetMatch $customThumb -}}
       {{- $thumbUrl = .RelPermalink -}}
     {{- else -}}
-      {{- $thumbUrl = $customThumb | relURL -}}
+      {{- $thumbUrl = strings.TrimPrefix "/" $customThumb | relURL -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}

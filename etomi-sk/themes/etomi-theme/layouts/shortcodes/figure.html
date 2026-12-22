@@ -3,7 +3,7 @@
 {{- $caption := .Get "caption" | default "" -}}
 {{- $width := .Get "width" | default "" -}}
 {{- if strings.HasPrefix $src "/" -}}
-  {{- $src = $src | relURL -}}
+  {{- $src = strings.TrimPrefix "/" $src | relURL -}}
 {{- else -}}
   {{- with .Page.Resources.GetMatch $src -}}
     {{- $src = .RelPermalink -}}

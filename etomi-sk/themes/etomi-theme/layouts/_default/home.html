@@ -15,8 +15,8 @@
 
       <div class="hero-actions">
         {{- if $hasContent }}
-        <a class="btn btn-primary" href="{{ "/courses/" | relURL }}">Prejsť na kurzy</a>
-        <a class="btn btn-secondary" href="{{ "/tutorials/" | relURL }}">Prejsť na návody</a>
+        <a class="btn btn-primary" href="{{ "courses/" | relURL }}">Prejsť na kurzy</a>
+        <a class="btn btn-secondary" href="{{ "tutorials/" | relURL }}">Prejsť na návody</a>
         {{- else }}
         {{- with site.Params.youtubeChannel }}
         <a class="btn btn-primary" href="{{ . }}" target="_blank" rel="noopener noreferrer">
@@ -39,7 +39,7 @@
     </div>
 
     <div class="hero-visual" aria-hidden="true">
-      <img class="hero-icon" src="{{ (site.Params.logo | default "images/logo.svg") | relURL }}" alt="" width="220" height="220">
+      <img class="hero-icon" src="{{ (site.Params.logo | default "images/logo.svg") | strings.TrimPrefix "/" | relURL }}" alt="" width="220" height="220">
     </div>
   </div>
 </section>
@@ -50,7 +50,7 @@
     <div class="tracks-grid">
       {{- range . }}
       {{- $isExternal := or (strings.HasPrefix .url "http://") (strings.HasPrefix .url "https://") }}
-      <a class="track-card track-{{ .accent | default "green" }}" href="{{ if $isExternal }}{{ .url }}{{ else }}{{ .url | relURL }}{{ end }}"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>
+      <a class="track-card track-{{ .accent | default "green" }}" href="{{ if $isExternal }}{{ .url }}{{ else }}{{ .url | strings.TrimPrefix "/" | relURL }}{{ end }}"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>
         <div class="track-head">
           <span class="badge badge-{{ .accent | default "green" }}">{{ .badge }}</span>
           <span class="track-arrow" aria-hidden="true">{{ if $isExternal }}&#8599;{{ else }}&rarr;{{ end }}</span>
@@ -110,7 +110,7 @@
   <div class="container">
     <div class="section-head">
       <h2 class="section-title">Najnovšie lekcie a návody</h2>
-      <a class="section-link" href="{{ "/tutorials/" | relURL }}">Všetky návody &rarr;</a>
+      <a class="section-link" href="{{ "tutorials/" | relURL }}">Všetky návody &rarr;</a>
     </div>
 
     <ul class="post-list">

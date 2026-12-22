@@ -1,15 +1,15 @@
 <div class="container">
   <div class="footer-inner">
     <div class="footer-brand">
-      <img class="logo-light" src="{{ (site.Params.logoSmallLight | default site.Params.logo | default "images/logo-small-light.svg") | relURL }}" alt="" width="24" height="24" aria-hidden="true">
-      <img class="logo-dark" src="{{ (site.Params.logoSmallDark | default site.Params.logoSmallLight | default site.Params.logo | default "images/logo-small-dark.svg") | relURL }}" alt="" width="24" height="24" aria-hidden="true">
+      <img class="logo-light" src="{{ (site.Params.logoSmallLight | default site.Params.logo | default "images/logo-small-light.svg") | strings.TrimPrefix "/" | relURL }}" alt="" width="24" height="24" aria-hidden="true">
+      <img class="logo-dark" src="{{ (site.Params.logoSmallDark | default site.Params.logoSmallLight | default site.Params.logo | default "images/logo-small-dark.svg") | strings.TrimPrefix "/" | relURL }}" alt="" width="24" height="24" aria-hidden="true">
       <span><strong>{{ site.Title }}</strong> · {{ site.Params.footerNote | default "Kurzy MCU a Linuxu" }}</span>
     </div>
 
     <div class="footer-links">
-      <a href="{{ "/courses/" | relURL }}">Kurzy</a>
-      <a href="{{ "/tutorials/" | relURL }}">Návody</a>
-      <a href="{{ "/tags/" | relURL }}">Témy</a>
+      <a href="{{ "courses/" | relURL }}">Kurzy</a>
+      <a href="{{ "tutorials/" | relURL }}">Návody</a>
+      <a href="{{ "tags/" | relURL }}">Témy</a>
       {{- with site.Params.youtubeChannel }}
       <a href="{{ . }}" target="_blank" rel="noopener noreferrer">YouTube</a>
       {{- end }}

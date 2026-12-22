@@ -1,5 +1,6 @@
 {{ define "main" }}
-{{- $isCourseLesson := and (eq .Section "courses") .Parent (ne .Parent.RelPermalink "/courses/") }}
+{{- $coursesPage := site.GetPage "/courses" }}
+{{- $isCourseLesson := and (eq .Section "courses") .Parent (ne .Parent $coursesPage) }}
 {{- $showToc := and (ne .Params.toc false) (ne site.Params.showToc false) (in .TableOfContents "<li>") }}
 
 <article class="container page-shell">
@@ -7,7 +8,7 @@
     <a href="{{ site.Home.RelPermalink }}">Domov</a>
     {{- if $isCourseLesson }}
       <span aria-hidden="true">/</span>
-      <a href="{{ "/courses/" | relURL }}">Kurzy</a>
+      <a href="{{ "courses/" | relURL }}">Kurzy</a>
       <span aria-hidden="true">/</span>
       <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a>
     {{- else if .Section }}

@@ -8,7 +8,7 @@
   {{- if $isExternal -}}
     {{- $href = $raw -}}
   {{- else if strings.HasPrefix $raw "/" -}}
-    {{- $href = $raw | relURL -}}
+    {{- $href = strings.TrimPrefix "/" $raw | relURL -}}
     {{- $staticPath := printf "static%s" $raw -}}
     {{- if fileExists $staticPath -}}
       {{- $stat := os.Stat $staticPath -}}
@@ -25,19 +25,19 @@
       {{- $href = $res.RelPermalink -}}
       {{- $bytes = len $res.Content -}}
     {{- else if fileExists (printf "static/files/%s" $raw) -}}
-      {{- $href = (printf "/files/%s" $raw) | relURL -}}
+      {{- $href = (printf "files/%s" $raw) | relURL -}}
       {{- $stat := os.Stat (printf "static/files/%s" $raw) -}}
       {{- if not $stat.IsDir -}}
         {{- $bytes = $stat.Size -}}
       {{- end -}}
     {{- else if fileExists (printf "static/%s" $raw) -}}
-      {{- $href = (printf "/%s" $raw) | relURL -}}
+      {{- $href = $raw | relURL -}}
       {{- $stat := os.Stat (printf "static/%s" $raw) -}}
       {{- if not $stat.IsDir -}}
         {{- $bytes = $stat.Size -}}
       {{- end -}}
     {{- else -}}
-      {{- $href = (printf "/files/%s" $raw) | relURL -}}
+      {{- $href = (printf "files/%s" $raw) | relURL -}}
     {{- end -}}
   {{- end -}}
 
