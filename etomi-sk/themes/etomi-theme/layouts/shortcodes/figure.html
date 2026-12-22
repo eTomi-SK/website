@@ -1,0 +1,19 @@
+{{- $src := .Get "src" | default (.Get 0) -}}
+{{- $alt := .Get "alt" | default "" -}}
+{{- $caption := .Get "caption" | default "" -}}
+{{- $width := .Get "width" | default "" -}}
+{{- if strings.HasPrefix $src "/" -}}
+  {{- $src = $src | relURL -}}
+{{- else -}}
+  {{- with .Page.Resources.GetMatch $src -}}
+    {{- $src = .RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+<figure class="etomi-figure"{{ with $width }} style="max-width: {{ . }}; margin-inline: auto;"{{ end }}>
+  <button type="button" class="figure-zoom" data-lightbox-src="{{ $src }}" data-lightbox-alt="{{ $alt }}" data-lightbox-caption="{{ $caption }}" aria-label="Zväčšiť obrázok{{ with $alt }}: {{ . }}{{ end }}">
+    <img src="{{ $src }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+  </button>
+  {{- with $caption }}
+  <figcaption>{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>

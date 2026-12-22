@@ -1,0 +1,159 @@
+{{ define "main" }}
+{{- $coursesSection := site.GetPage "/courses" }}
+{{- $recentPages := where site.RegularPages "Section" "in" (slice "courses" "tutorials") }}
+{{- $hasContent := or (and $coursesSection (gt (len $coursesSection.Sections) 0)) (gt (len $recentPages) 0) }}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      {{- with .Params.eyebrow }}
+      <p class="hero-eyebrow">{{ . }}</p>
+      {{- end }}
+      <h1 class="hero-title">{{ .Params.heroTitle | default .Title }}</h1>
+      {{- with (.Params.heroSubtitle | default .Description) }}
+      <p class="hero-subtitle">{{ . }}</p>
+      {{- end }}
+
+      <div class="hero-actions">
+        {{- if $hasContent }}
+        <a class="btn btn-primary" href="{{ "/courses/" | relURL }}">Prejsť na kurzy</a>
+        <a class="btn btn-secondary" href="{{ "/tutorials/" | relURL }}">Prejsť na návody</a>
+        {{- else }}
+        {{- with site.Params.youtubeChannel }}
+        <a class="btn btn-primary" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M23.5 6.2a3.0 3.0 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3.0 3.0 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3.0 3.0 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3.0 3.0 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+          </svg>
+          YouTube kanál
+        </a>
+        {{- end }}
+        {{- with site.Params.githubUrl }}
+        <a class="btn btn-secondary" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.91c.58.11.79-.25.79-.55v-2.12c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.26 5.67.42.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/>
+          </svg>
+          GitHub
+        </a>
+        {{- end }}
+        {{- end }}
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <img class="hero-icon" src="{{ (site.Params.logo | default "images/logo.svg") | relURL }}" alt="" width="220" height="220">
+    </div>
+  </div>
+</section>
+
+{{- with .Params.tracks }}
+<section class="section tracks-section">
+  <div class="container">
+    <div class="tracks-grid">
+      {{- range . }}
+      {{- $isExternal := or (strings.HasPrefix .url "http://") (strings.HasPrefix .url "https://") }}
+      <a class="track-card track-{{ .accent | default "green" }}" href="{{ if $isExternal }}{{ .url }}{{ else }}{{ .url | relURL }}{{ end }}"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>
+        <div class="track-head">
+          <span class="badge badge-{{ .accent | default "green" }}">{{ .badge }}</span>
+          <span class="track-arrow" aria-hidden="true">{{ if $isExternal }}&#8599;{{ else }}&rarr;{{ end }}</span>
+        </div>
+        <h2 class="track-title">{{ .title }}</h2>
+        <p class="track-desc">{{ .description }}</p>
+      </a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- if and $coursesSection (gt (len $coursesSection.Sections) 0) }}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">Kurzy</h2>
+      <a class="section-link" href="{{ $coursesSection.RelPermalink }}">Všetky kurzy &rarr;</a>
+    </div>
+
+    <div class="course-grid">
+      {{- range $coursesSection.Sections.ByWeight }}
+      {{- $course := . }}
+      {{- $lessons := .RegularPages.ByWeight }}
+      <article class="course-card">
+        <div class="course-card-meta">
+          {{- with .Params.category }}
+          <span class="badge badge-{{ $course.Params.accent | default (cond (eq (lower .) "linux") "yellow" "green") }}">{{ . }}</span>
+          {{- end }}
+          {{- with .Params.level }}
+          <span class="meta-muted">{{ . }}</span>
+          {{- end }}
+        </div>
+
+        <h3 class="course-card-title">
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </h3>
+
+        {{- with (.Description | default .Summary) }}
+        <p class="course-card-desc">{{ . | plainify | truncate 140 }}</p>
+        {{- end }}
+
+        <div class="course-card-foot">
+          <span class="meta-muted">{{ partial "lesson-count.html" (len $lessons) }}</span>
+          <a class="inline-link" href="{{ .RelPermalink }}">Otvoriť kurz &rarr;</a>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- if gt (len $recentPages) 0 }}
+<section class="section section-muted">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">Najnovšie lekcie a návody</h2>
+      <a class="section-link" href="{{ "/tutorials/" | relURL }}">Všetky návody &rarr;</a>
+    </div>
+
+    <ul class="post-list">
+      {{- range first 6 $recentPages.ByDate.Reverse }}
+      <li class="post-row">
+        <a class="post-row-link" href="{{ .RelPermalink }}">
+          <div class="post-row-main">
+            <div class="post-row-kicker">
+              {{- if eq .Section "courses" }}
+                {{- with .Parent }}
+                <span class="kicker-label">{{ .Title }}</span>
+                {{- end }}
+              {{- else }}
+                <span class="kicker-label">Návod</span>
+              {{- end }}
+              {{- if .Params.youtube }}
+              <span class="video-pill" title="Obsahuje video">Video</span>
+              {{- end }}
+            </div>
+            <h3 class="post-row-title">{{ .Title }}</h3>
+            {{- with (.Description | default .Summary) }}
+            <p class="post-row-desc">{{ . | plainify | truncate 150 }}</p>
+            {{- end }}
+          </div>
+          <div class="post-row-meta">
+            {{- if not .Date.IsZero }}
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02. 01. 2006" }}</time>
+            {{- end }}
+            <span>{{ .ReadingTime }} min</span>
+          </div>
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+{{- end }}
+
+{{- if .Content }}
+<section class="section">
+  <div class="container prose">
+    {{ .Content }}
+  </div>
+</section>
+{{- end }}
+{{ end }}

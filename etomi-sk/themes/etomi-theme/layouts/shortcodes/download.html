@@ -1,0 +1,9 @@
+{{- partial "download-card.html" (dict
+  "page" .Page
+  "file" (.Get "file" | default (.Get "src") | default (.Get "url") | default (.Get 0))
+  "title" (.Get "title" | default (.Get 1))
+  "desc" (.Get "desc" | default (.Get "description"))
+  "size" (.Get "size")
+  "type" (.Get "type")
+  "preview" (.Get "preview")
+) -}}

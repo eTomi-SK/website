@@ -1,0 +1,5 @@
+{{- $n := . -}}
+{{- if eq $n 1 -}}1 lekcia
+{{- else if and (ge $n 2) (le $n 4) -}}{{ $n }} lekcie
+{{- else -}}{{ $n }} lekcií
+{{- end -}}

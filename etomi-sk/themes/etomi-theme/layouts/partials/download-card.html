@@ -1,0 +1,120 @@
+{{- $raw := .file | default "" -}}
+{{- if $raw -}}
+  {{- $page := .page -}}
+  {{- $isExternal := or (strings.HasPrefix $raw "http://") (strings.HasPrefix $raw "https://") -}}
+  {{- $href := "" -}}
+  {{- $bytes := 0 -}}
+
+  {{- if $isExternal -}}
+    {{- $href = $raw -}}
+  {{- else if strings.HasPrefix $raw "/" -}}
+    {{- $href = $raw | relURL -}}
+    {{- $staticPath := printf "static%s" $raw -}}
+    {{- if fileExists $staticPath -}}
+      {{- $stat := os.Stat $staticPath -}}
+      {{- if not $stat.IsDir -}}
+        {{- $bytes = $stat.Size -}}
+      {{- end -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $res := false -}}
+    {{- if $page -}}
+      {{- $res = $page.Resources.GetMatch $raw -}}
+    {{- end -}}
+    {{- if $res -}}
+      {{- $href = $res.RelPermalink -}}
+      {{- $bytes = len $res.Content -}}
+    {{- else if fileExists (printf "static/files/%s" $raw) -}}
+      {{- $href = (printf "/files/%s" $raw) | relURL -}}
+      {{- $stat := os.Stat (printf "static/files/%s" $raw) -}}
+      {{- if not $stat.IsDir -}}
+        {{- $bytes = $stat.Size -}}
+      {{- end -}}
+    {{- else if fileExists (printf "static/%s" $raw) -}}
+      {{- $href = (printf "/%s" $raw) | relURL -}}
+      {{- $stat := os.Stat (printf "static/%s" $raw) -}}
+      {{- if not $stat.IsDir -}}
+        {{- $bytes = $stat.Size -}}
+      {{- end -}}
+    {{- else -}}
+      {{- $href = (printf "/files/%s" $raw) | relURL -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $cleanPath := index (split (index (split $raw "?") 0) "#") 0 -}}
+  {{- $filename := path.Base $cleanPath -}}
+  {{- $ext := strings.TrimPrefix "." (path.Ext $cleanPath) | upper -}}
+  {{- $typeLabel := (.type | default $ext | default "SÚBOR") | upper -}}
+  {{- $title := .title | default $filename -}}
+  {{- $desc := .desc | default "" -}}
+  {{- $preview := or (eq .preview true) (eq .preview "true") -}}
+
+  {{- $extLower := lower $typeLabel -}}
+  {{- $kind := "doc" -}}
+  {{- if eq $extLower "pdf" -}}
+    {{- $kind = "pdf" -}}
+  {{- else if in (slice "zip" "tar" "gz" "tgz" "xz" "7z" "rar" "bz2") $extLower -}}
+    {{- $kind = "archive" -}}
+  {{- else if in (slice "c" "h" "cpp" "hpp" "py" "sh" "bash" "js" "ts" "json" "toml" "yaml" "yml" "hex" "bin" "elf" "ino" "asm" "s" "md" "txt" "kicad_pcb" "kicad_sch" "stl") $extLower -}}
+    {{- $kind = "code" -}}
+  {{- end -}}
+
+  {{- $sizeLabel := .size | default "" -}}
+  {{- if and (not $sizeLabel) (gt $bytes 0) -}}
+    {{- if ge $bytes 1048576 -}}
+      {{- $sizeLabel = printf "%.1f MB" (div (float $bytes) 1048576.0) -}}
+    {{- else if ge $bytes 10240 -}}
+      {{- $sizeLabel = printf "%.0f KB" (div (float $bytes) 1024.0) -}}
+    {{- else if ge $bytes 1024 -}}
+      {{- $sizeLabel = printf "%.1f KB" (div (float $bytes) 1024.0) -}}
+    {{- else -}}
+      {{- $sizeLabel = printf "%d B" $bytes -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $actionLabel := cond $preview "Otvoriť" "Stiahnuť" -}}
+<a class="download-card" href="{{ $href }}"{{ if or $isExternal $preview }} target="_blank" rel="noopener noreferrer"{{ else }} download="{{ $filename }}"{{ end }}>
+  <span class="download-badge download-badge-{{ $kind }}" aria-hidden="true">
+    <svg class="download-file-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+      <polyline points="14 2 14 8 20 8"></polyline>
+    </svg>
+    <span class="download-ext">{{ $typeLabel | truncate 6 "" }}</span>
+  </span>
+
+  <span class="download-body">
+    <span class="download-title">{{ $title }}</span>
+    {{- with $desc }}
+    <span class="download-desc">{{ . }}</span>
+    {{- end }}
+    <span class="download-meta">
+      <span class="download-meta-type">{{ $typeLabel }}</span>
+      {{- with $sizeLabel }}
+      <span aria-hidden="true">&middot;</span>
+      <span class="download-meta-size">{{ . }}</span>
+      {{- end }}
+      {{- if ne $title $filename }}
+      <span aria-hidden="true">&middot;</span>
+      <span class="download-meta-file">{{ $filename }}</span>
+      {{- end }}
+    </span>
+  </span>
+
+  <span class="download-action">
+    <span class="download-action-label">{{ $actionLabel }}</span>
+    {{- if $preview }}
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+      <polyline points="15 3 21 3 21 9"></polyline>
+      <line x1="10" y1="14" x2="21" y2="3"></line>
+    </svg>
+    {{- else }}
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+      <polyline points="7 10 12 15 17 10"></polyline>
+      <line x1="12" y1="15" x2="12" y2="3"></line>
+    </svg>
+    {{- end }}
+  </span>
+</a>
+{{- end -}}

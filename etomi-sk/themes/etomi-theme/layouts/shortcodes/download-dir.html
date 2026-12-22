@@ -1,0 +1,28 @@
+{{- $sub := strings.Trim (.Get "dir" | default (.Get 0) | default "") "/" -}}
+{{- $fsDir := cond (ne $sub "") (printf "static/files/%s" $sub) "static/files" -}}
+{{- $urlPrefix := cond (ne $sub "") (printf "/files/%s" $sub) "/files" -}}
+{{- $preview := .Get "preview" -}}
+{{- $empty := .Get "empty" | default "Zatiaľ tu nie sú žiadne súbory na stiahnutie." -}}
+
+{{- $items := slice -}}
+{{- if fileExists $fsDir -}}
+  {{- range (os.ReadDir $fsDir) -}}
+    {{- if and (not .IsDir) (not (strings.HasPrefix .Name ".")) -}}
+      {{- $items = $items | append . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if gt (len $items) 0 -}}
+<div class="download-list">
+  {{- range $items }}
+    {{- partial "download-card.html" (dict
+      "page" $.Page
+      "file" (printf "%s/%s" $urlPrefix .Name)
+      "preview" $preview
+    ) -}}
+  {{- end }}
+</div>
+{{- else if $empty -}}
+<p class="empty-state">{{ $empty }}</p>
+{{- end -}}

@@ -1,0 +1,35 @@
+<div class="container header-inner">
+  <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }} — Domov">
+    <img class="brand-logo logo-light" src="{{ (site.Params.logoSmallLight | default site.Params.logo | default "images/logo-small-light.svg") | relURL }}" alt="{{ site.Title }} logo" width="36" height="36">
+    <img class="brand-logo logo-dark" src="{{ (site.Params.logoSmallDark | default site.Params.logoSmallLight | default site.Params.logo | default "images/logo-small-dark.svg") | relURL }}" alt="{{ site.Title }} logo" width="36" height="36">
+    <span class="brand-name">{{ site.Title }}</span>
+  </a>
+
+  <nav id="primary-nav" class="site-nav" aria-label="Hlavná navigácia">
+    {{ partial "menu.html" (dict "menuID" "main" "page" .) }}
+  </nav>
+
+  <div class="header-actions">
+    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Prepnúť svetlý a tmavý režim" title="Prepnúť režim">
+      <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+      </svg>
+    </button>
+
+    <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-label="Otvoriť menu" aria-expanded="false" aria-controls="primary-nav">
+      <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+      <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+</div>

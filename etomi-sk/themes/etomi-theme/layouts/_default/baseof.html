@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="{{ or site.Language.LanguageCode `sk` }}" dir="{{ or site.Language.LanguageDirection `ltr` }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Preskočiť na obsah</a>
+
+  <header class="site-header">
+    {{ partial "header.html" . }}
+  </header>
+
+  <main id="main-content" class="site-main">
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  <footer class="site-footer">
+    {{ partial "footer.html" . }}
+  </footer>
+
+  <div id="etomi-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Zväčšený obrázok" hidden>
+    <button type="button" class="lightbox-close" aria-label="Zavrieť náhľad">&times;</button>
+    <figure class="lightbox-figure">
+      <img class="lightbox-img" src="" alt="">
+      <figcaption class="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+</body>
+</html>

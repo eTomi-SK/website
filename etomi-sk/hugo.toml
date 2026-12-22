@@ -1,0 +1,65 @@
+baseURL = 'https://etomi.sk/'
+languageCode = 'sk'
+defaultContentLanguage = 'sk'
+title = 'eTomi-SK'
+theme = 'etomi-theme'
+enableRobotsTXT = true
+disableHugoGeneratorInject = true
+
+[pagination]
+  pagerSize = 12
+
+[params]
+  mainSections = ['courses', 'tutorials']
+  description = 'Praktické kurzy a návody z programovania embedded systémov bez zbytočného balastu.'
+  author = 'eTomi-SK'
+  logo = '/images/logo.svg'
+  logoSmallLight = '/images/logo-small-light.svg'
+  logoSmallDark = '/images/logo-small-dark.svg'
+  youtubeChannel = 'https://www.youtube.com/@eTomi-SK'
+  githubUrl = 'https://github.com/eTomi-SK'
+  showToc = true
+  footerNote = 'Kurzy zadarmo a pre všetkých.'
+
+[menus]
+  [[menus.main]]
+    name = 'Domov'
+    pageRef = '/'
+    weight = 10
+
+  [[menus.main]]
+    name = 'Kurzy'
+    pageRef = '/courses'
+    weight = 20
+
+  [[menus.main]]
+    name = 'Návody'
+    pageRef = '/tutorials'
+    weight = 30
+
+  [[menus.main]]
+    name = 'O projekte'
+    pageRef = '/about'
+    weight = 40
+
+[taxonomies]
+  tag = 'tags'
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+    codeFences = true
+    guessSyntax = false
+    lineNumbersInTable = true
+    tabWidth = 4
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.goldmark.parser]
+    wrapStandAloneImageWithinParagraph = false
+    [markup.goldmark.parser.attribute]
+      block = true
+      title = true

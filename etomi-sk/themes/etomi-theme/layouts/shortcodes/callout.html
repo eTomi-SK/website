@@ -1,0 +1,9 @@
+{{- $type := .Get "type" | default (.Get 0) | default "info" -}}
+{{- $defaultTitle := dict "tip" "Tip" "warning" "Upozornenie" "danger" "Pozor" "info" "Poznámka" -}}
+{{- $title := .Get "title" | default (index $defaultTitle $type) | default "Poznámka" -}}
+<aside class="callout callout-{{ $type }}" role="note">
+  <p class="callout-title">{{ $title }}</p>
+  <div class="callout-body">
+    {{ .Inner | markdownify }}
+  </div>
+</aside>

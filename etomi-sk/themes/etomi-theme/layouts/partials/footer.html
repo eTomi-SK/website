@@ -1,0 +1,51 @@
+<div class="container">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img class="logo-light" src="{{ (site.Params.logoSmallLight | default site.Params.logo | default "images/logo-small-light.svg") | relURL }}" alt="" width="24" height="24" aria-hidden="true">
+      <img class="logo-dark" src="{{ (site.Params.logoSmallDark | default site.Params.logoSmallLight | default site.Params.logo | default "images/logo-small-dark.svg") | relURL }}" alt="" width="24" height="24" aria-hidden="true">
+      <span><strong>{{ site.Title }}</strong> · {{ site.Params.footerNote | default "Kurzy MCU a Linuxu" }}</span>
+    </div>
+
+    <div class="footer-links">
+      <a href="{{ "/courses/" | relURL }}">Kurzy</a>
+      <a href="{{ "/tutorials/" | relURL }}">Návody</a>
+      <a href="{{ "/tags/" | relURL }}">Témy</a>
+      {{- with site.Params.youtubeChannel }}
+      <a href="{{ . }}" target="_blank" rel="noopener noreferrer">YouTube</a>
+      {{- end }}
+      {{- with site.Params.githubUrl }}
+      <a href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+      {{- end }}
+    </div>
+
+    <div class="footer-copy">
+      &copy; {{ now.Year }} {{ site.Title }}
+    </div>
+  </div>
+
+  <div class="footer-license">
+    <a class="cc-badges" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" aria-label="Creative Commons Attribution-ShareAlike 4.0 International" title="CC BY-SA 4.0">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M11.0 10.15a2.6 2.6 0 1 0 0 3.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+        <path d="M17.4 10.15a2.6 2.6 0 1 0 0 3.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      </svg>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="12" cy="7.4" r="1.8" fill="currentColor"/>
+        <path d="M9.3 10.5c0-.6.5-1 1.1-1h3.2c.6 0 1.1.4 1.1 1v3.6h-1.1v4.2h-3.2v-4.2H9.3z" fill="currentColor"/>
+      </svg>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <circle cx="12" cy="12" r="10.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M9.1 15.6A4.6 4.6 0 1 0 7.4 11.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+        <polygon points="5.3,11.2 9.5,11.2 7.4,14.0" fill="currentColor"/>
+      </svg>
+    </a>
+    <p>
+      Pokiaľ nie je uvedené inak, obsah tejto stránky je dostupný pod licenciou
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.<br/>
+      Zdrojový kód a ukážky sa riadia licenciou uvedenou v článku alebo v repozitári na GitHube.<br/>
+      Názov a logo projektu sú vyhradené.
+    </p>
+  </div>
+</div>

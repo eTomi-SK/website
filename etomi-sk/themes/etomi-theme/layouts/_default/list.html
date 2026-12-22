@@ -1,0 +1,157 @@
+{{ define "main" }}
+{{- $coursesPage := site.GetPage "/courses" }}
+{{- $isCoursesRoot := eq . $coursesPage }}
+{{- $isSingleCourse := and (eq .Section "courses") (ne . $coursesPage) }}
+
+<div class="container page-shell">
+  {{- if not .IsHome }}
+  <nav class="breadcrumbs" aria-label="Navigačná cesta">
+    <a href="{{ site.Home.RelPermalink }}">Domov</a>
+    {{- if $isSingleCourse }}
+      <span aria-hidden="true">/</span>
+      <a href="{{ "/courses/" | relURL }}">Kurzy</a>
+    {{- end }}
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ .Title }}</span>
+  </nav>
+  {{- end }}
+
+  <header class="page-header">
+    {{- if $isSingleCourse }}
+    <div class="course-card-meta">
+      {{- with .Params.category }}
+      <span class="badge badge-{{ $.Params.accent | default (cond (eq (lower .) "linux") "yellow" "green") }}">{{ . }}</span>
+      {{- end }}
+      {{- with .Params.level }}
+      <span class="meta-muted">{{ . }}</span>
+      {{- end }}
+      <span class="meta-muted">{{ partial "lesson-count.html" (len .RegularPages) }}</span>
+    </div>
+    {{- end }}
+
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{- with .Description }}
+    <p class="page-lead">{{ . }}</p>
+    {{- end }}
+  </header>
+
+  {{- if .Content }}
+  <div class="prose page-intro">
+    {{ .Content }}
+  </div>
+  {{- end }}
+
+  {{ partial "downloads-section.html" . }}
+
+  {{- if $isCoursesRoot }}
+    {{- if gt (len .Sections) 0 }}
+    <div class="course-grid">
+      {{- range .Sections.ByWeight }}
+      {{- $course := . }}
+      {{- $lessons := .RegularPages.ByWeight }}
+      <article class="course-card">
+        <div class="course-card-meta">
+          {{- with .Params.category }}
+          <span class="badge badge-{{ $course.Params.accent | default (cond (eq (lower .) "linux") "yellow" "green") }}">{{ . }}</span>
+          {{- end }}
+          {{- with .Params.level }}
+          <span class="meta-muted">{{ . }}</span>
+          {{- end }}
+        </div>
+        <h2 class="course-card-title">
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </h2>
+        {{- with (.Description | default .Summary) }}
+        <p class="course-card-desc">{{ . | plainify | truncate 160 }}</p>
+        {{- end }}
+        <div class="course-card-foot">
+          <span class="meta-muted">{{ partial "lesson-count.html" (len $lessons) }}</span>
+          <a class="inline-link" href="{{ .RelPermalink }}">Otvoriť kurz &rarr;</a>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+    {{- else }}
+    <p class="empty-state">Kurzy sa práve pripravujú.</p>
+    {{- end }}
+
+  {{- else if $isSingleCourse }}
+    {{- $lessons := .RegularPages.ByWeight }}
+    {{- if gt (len $lessons) 0 }}
+    <section class="syllabus" aria-labelledby="syllabus-heading">
+      <h2 id="syllabus-heading" class="section-title">Osnova kurzu</h2>
+      <ol class="syllabus-list">
+        {{- range $idx, $lesson := $lessons }}
+        <li class="syllabus-item">
+          <a class="syllabus-link" href="{{ $lesson.RelPermalink }}">
+            <span class="syllabus-num">{{ printf "%02d" (add $idx 1) }}</span>
+            <div class="syllabus-body">
+              <div class="syllabus-title-row">
+                <h3 class="syllabus-title">{{ $lesson.Title }}</h3>
+                {{- if $lesson.Params.youtube }}
+                <span class="video-pill">Video</span>
+                {{- end }}
+              </div>
+              {{- with ($lesson.Description | default $lesson.Summary) }}
+              <p class="syllabus-desc">{{ . | plainify | truncate 150 }}</p>
+              {{- end }}
+            </div>
+            <span class="syllabus-time">{{ $lesson.ReadingTime }} min</span>
+          </a>
+        </li>
+        {{- end }}
+      </ol>
+    </section>
+    {{- else }}
+    <p class="empty-state">Lekcie tohto kurzu sa práve pripravujú.</p>
+    {{- end }}
+
+  {{- else }}
+    {{- if gt (len .Pages) 0 }}
+    {{- $paginator := .Paginate .Pages.ByDate.Reverse }}
+    <ul class="post-list">
+      {{- range $paginator.Pages }}
+      <li class="post-row">
+        <a class="post-row-link" href="{{ .RelPermalink }}">
+          <div class="post-row-main">
+            <div class="post-row-kicker">
+              {{- if eq .Section "courses" }}
+                {{- with .Parent }}<span class="kicker-label">{{ .Title }}</span>{{ end }}
+              {{- end }}
+              {{- if .Params.youtube }}
+              <span class="video-pill">Video</span>
+              {{- end }}
+            </div>
+            <h2 class="post-row-title">{{ .Title }}</h2>
+            {{- with (.Description | default .Summary) }}
+            <p class="post-row-desc">{{ . | plainify | truncate 160 }}</p>
+            {{- end }}
+          </div>
+          <div class="post-row-meta">
+            {{- if not .Date.IsZero }}
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02. 01. 2006" }}</time>
+            {{- end }}
+            <span>{{ .ReadingTime }} min</span>
+          </div>
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+
+    {{- if gt $paginator.TotalPages 1 }}
+    <nav class="pagination" aria-label="Stránkovanie">
+      {{- if $paginator.HasPrev }}
+      <a class="btn btn-secondary" href="{{ $paginator.Prev.URL }}">&larr; Novšie</a>
+      {{- else }}<span></span>{{- end }}
+      <span class="meta-muted">Strana {{ $paginator.PageNumber }} z {{ $paginator.TotalPages }}</span>
+      {{- if $paginator.HasNext }}
+      <a class="btn btn-secondary" href="{{ $paginator.Next.URL }}">Staršie &rarr;</a>
+      {{- else }}<span></span>{{- end }}
+    </nav>
+    {{- end }}
+    {{- else }}
+    <p class="empty-state">Zatiaľ tu nie sú žiadne príspevky.</p>
+    {{- end }}
+  {{- end }}
+</div>
+{{ end }}

@@ -1,0 +1,29 @@
+{{ define "main" }}
+<div class="container page-shell">
+  <nav class="breadcrumbs" aria-label="Navigačná cesta">
+    <a href="{{ site.Home.RelPermalink }}">Domov</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Témy</span>
+  </nav>
+
+  <header class="page-header">
+    <h1 class="page-title">Témy</h1>
+    <p class="page-lead">Prehľad všetkých oblastí z kurzov a návodov.</p>
+  </header>
+
+  {{- if gt (len .Data.Terms) 0 }}
+  <ul class="taxonomy-grid">
+    {{- range .Data.Terms.ByCount }}
+    <li>
+      <a class="taxonomy-card" href="{{ .Page.RelPermalink }}">
+        <span class="taxonomy-name">#{{ .Page.LinkTitle }}</span>
+        <span class="taxonomy-count">{{ .Count }}</span>
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  <p class="empty-state">Zatiaľ tu nie sú žiadne témy.</p>
+  {{- end }}
+</div>
+{{ end }}

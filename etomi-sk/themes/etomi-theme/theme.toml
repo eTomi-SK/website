@@ -1,0 +1,9 @@
+name = 'eTomi Theme'
+license = 'MIT'
+description = 'Čistá a responzívna Hugo téma pre kurzy programovania.'
+tags = ['courses', 'documentation', 'minimal', 'responsive', 'technical']
+features = ['responsive', 'syntax-highlighting', 'dark-mode', 'course-navigation']
+
+[author]
+  name = 'eTomi'
+  homepage = 'https://etomi.sk/'

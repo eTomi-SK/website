@@ -1,0 +1,116 @@
+{{ define "main" }}
+{{- $isCourseLesson := and (eq .Section "courses") .Parent (ne .Parent.RelPermalink "/courses/") }}
+{{- $showToc := and (ne .Params.toc false) (ne site.Params.showToc false) (in .TableOfContents "<li>") }}
+
+<article class="container page-shell">
+  <nav class="breadcrumbs" aria-label="Navigačná cesta">
+    <a href="{{ site.Home.RelPermalink }}">Domov</a>
+    {{- if $isCourseLesson }}
+      <span aria-hidden="true">/</span>
+      <a href="{{ "/courses/" | relURL }}">Kurzy</a>
+      <span aria-hidden="true">/</span>
+      <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a>
+    {{- else if .Section }}
+      {{- with site.GetPage (printf "/%s" .Section) }}
+      <span aria-hidden="true">/</span>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{- end }}
+    {{- end }}
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ .Title }}</span>
+  </nav>
+
+  <div class="article-layout{{ if $showToc }} has-toc{{ end }}">
+    <div class="article-main">
+      <header class="article-header">
+        {{- if $isCourseLesson }}
+        <a class="course-kicker" href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a>
+        {{- end }}
+
+        <h1 class="page-title">{{ .Title }}</h1>
+
+        {{- with .Description }}
+        <p class="page-lead">{{ . }}</p>
+        {{- end }}
+
+        <div class="article-meta">
+          {{- if not .Date.IsZero }}
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02. 01. 2006" }}</time>
+          <span aria-hidden="true">&middot;</span>
+          {{- end }}
+          <span>{{ .ReadingTime }} min čítania</span>
+          {{- with .Params.youtube }}
+          <span aria-hidden="true">&middot;</span>
+          <a class="meta-yt-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">YouTube video &#8599;</a>
+          {{- end }}
+        </div>
+
+        {{ partial "terms.html" (dict "taxonomy" "tags" "page" .) }}
+      </header>
+
+      {{- if $showToc }}
+      <details class="toc-mobile">
+        <summary>Obsah stránky</summary>
+        <nav class="toc-nav" aria-label="Obsah stránky">
+          {{ .TableOfContents }}
+        </nav>
+      </details>
+      {{- end }}
+
+      <div class="prose">
+        {{ .Content }}
+      </div>
+
+      {{ partial "downloads-section.html" . }}
+
+      {{- if $isCourseLesson }}
+        {{- $lessons := .Parent.RegularPages.ByWeight }}
+        {{- $prev := false }}
+        {{- $next := false }}
+        {{- range $i, $p := $lessons }}
+          {{- if eq $p.RelPermalink $.RelPermalink }}
+            {{- if gt $i 0 }}
+              {{- $prev = index $lessons (sub $i 1) }}
+            {{- end }}
+            {{- if lt (add $i 1) (len $lessons) }}
+              {{- $next = index $lessons (add $i 1) }}
+            {{- end }}
+          {{- end }}
+        {{- end }}
+
+        <nav class="lesson-nav" aria-label="Navigácia medzi lekciami">
+          {{- if $prev }}
+          <a class="lesson-nav-card" href="{{ $prev.RelPermalink }}">
+            <span class="lesson-nav-label">&larr; Predchádzajúca lekcia</span>
+            <span class="lesson-nav-title">{{ $prev.Title }}</span>
+          </a>
+          {{- else }}
+          <a class="lesson-nav-card" href="{{ .Parent.RelPermalink }}">
+            <span class="lesson-nav-label">&larr; Späť na kurz</span>
+            <span class="lesson-nav-title">{{ .Parent.Title }}</span>
+          </a>
+          {{- end }}
+
+          {{- if $next }}
+          <a class="lesson-nav-card lesson-nav-next" href="{{ $next.RelPermalink }}">
+            <span class="lesson-nav-label">Ďalšia lekcia &rarr;</span>
+            <span class="lesson-nav-title">{{ $next.Title }}</span>
+          </a>
+          {{- end }}
+        </nav>
+      {{- end }}
+    </div>
+
+    {{- if $showToc }}
+    <aside class="toc-sidebar" aria-label="Obsah stránky">
+      <div class="toc-sticky">
+        <p class="toc-title">Obsah</p>
+        <nav class="toc-nav">
+          {{ .TableOfContents }}
+        </nav>
+      </div>
+    </aside>
+    {{- end }}
+  </div>
+</article>
+{{ end }}

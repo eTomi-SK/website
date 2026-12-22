@@ -1,0 +1,17 @@
+{{- $src := .Destination -}}
+{{- $u := urls.Parse $src -}}
+{{- if and (not $u.IsAbs) (not (strings.HasPrefix $src "/")) -}}
+  {{- with .Page.Resources.GetMatch $src -}}
+    {{- $src = .RelPermalink -}}
+  {{- end -}}
+{{- else if strings.HasPrefix $src "/" -}}
+  {{- $src = $src | relURL -}}
+{{- end -}}
+<figure class="etomi-figure">
+  <button type="button" class="figure-zoom" data-lightbox-src="{{ $src }}" data-lightbox-alt="{{ .Text }}" data-lightbox-caption="{{ .Title }}" aria-label="Zväčšiť obrázok{{ with .Text }}: {{ . }}{{ end }}">
+    <img src="{{ $src }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+  </button>
+  {{- with .Title }}
+  <figcaption>{{ . }}</figcaption>
+  {{- end }}
+</figure>

@@ -1,0 +1,35 @@
+{{- $raw := .Get "address" | default (.Get "email") | default (.Get 0) | default "" -}}
+{{- $user := .Get "user" | default "" -}}
+{{- $domain := .Get "domain" | default "" -}}
+{{- if and $raw (strings.Contains $raw "@") -}}
+  {{- $parts := split $raw "@" -}}
+  {{- $user = index $parts 0 -}}
+  {{- $domain = index $parts 1 -}}
+{{- end -}}
+{{- $subject := .Get "subject" | default "" -}}
+{{- $button := .Get "button" | default "Zobraziť e-mail" -}}
+
+{{- if and $user $domain -}}
+  {{- $revUser := "" -}}
+  {{- range (split $user "") -}}
+    {{- $revUser = printf "%s%s" . $revUser -}}
+  {{- end -}}
+  {{- $revDomain := "" -}}
+  {{- range (split $domain "") -}}
+    {{- $revDomain = printf "%s%s" . $revDomain -}}
+  {{- end -}}
+  {{- $revSubject := "" -}}
+  {{- range (split $subject "") -}}
+    {{- $revSubject = printf "%s%s" . $revSubject -}}
+  {{- end -}}
+<span class="email-protect" data-u="{{ base64Encode $revUser }}" data-d="{{ base64Encode $revDomain }}"{{ with $revSubject }} data-s="{{ base64Encode . }}"{{ end }}>
+  <button type="button" class="email-reveal-btn" aria-label="{{ $button }}">
+    <svg class="email-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+    </svg>
+    <span>{{ $button }}</span>
+  </button>
+  <noscript><span class="email-noscript"><span class="email-rtl">{{ $revUser }}</span> [zavináč] <span class="email-rtl">{{ $revDomain }}</span></span></noscript>
+</span>
+{{- end -}}

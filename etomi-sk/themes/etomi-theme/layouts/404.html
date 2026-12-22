@@ -1,0 +1,12 @@
+{{ define "main" }}
+<div class="container page-shell not-found">
+  <img src="{{ (site.Params.logo | default "images/logo.svg") | relURL }}" alt="" width="88" height="88" aria-hidden="true">
+  <p class="hero-eyebrow">Chyba 404</p>
+  <h1 class="page-title">Stránka sa nenašla</h1>
+  <p class="page-lead">Hľadaná lekcia alebo návod neexistuje, prípadne bol presunutý.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{{ site.Home.RelPermalink }}">Späť na úvod</a>
+    <a class="btn btn-secondary" href="{{ "/courses/" | relURL }}">Pozrieť kurzy</a>
+  </div>
+</div>
+{{ end }}

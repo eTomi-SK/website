@@ -1,0 +1,9 @@
+{{- $page := .page }}
+{{- $taxonomy := .taxonomy }}
+{{- with $page.GetTerms $taxonomy }}
+<ul class="tag-list" aria-label="Témy">
+  {{- range . }}
+  <li><a class="tag-pill" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>
+  {{- end }}
+</ul>
+{{- end }}

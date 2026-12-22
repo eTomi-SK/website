@@ -1,0 +1,47 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#22C55E">
+{{- $is404 := eq .Kind "404" -}}
+{{- $pageTitle := cond $is404 "Stránka sa nenašla" .Title -}}
+{{- $desc := .Description | default .Summary | default site.Params.description -}}
+{{- if $is404 }}
+<meta name="robots" content="noindex">
+{{- else if $desc }}
+<meta name="description" content="{{ $desc | plainify | truncate 160 }}">
+{{- end }}
+<title>{{ if .IsHome }}{{ site.Title }} — {{ site.Params.footerNote | default "Kurzy MCU a Linux" }}{{ else }}{{ printf "%s | %s" $pageTitle site.Title }}{{ end }}</title>
+{{- if not $is404 }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- end }}
+
+<link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="any">
+<link rel="icon" type="image/svg+xml" href="{{ (site.Params.logoSmallLight | default "images/logo-small-light.svg") | relURL }}" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/svg+xml" href="{{ (site.Params.logoSmallDark | default "images/logo-small-dark.svg") | relURL }}" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32x32-light.png" | relURL }}" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32x32-dark.png" | relURL }}" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+
+<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ $pageTitle }}{{ end }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+{{- if not $is404 }}
+<meta property="og:url" content="{{ .Permalink }}">
+{{- end }}
+{{- if and (not $is404) $desc }}
+<meta property="og:description" content="{{ $desc | plainify | truncate 160 }}">
+{{- end }}
+<meta property="og:image" content="{{ "images/icon-512.png" | absURL }}">
+
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('etomi-theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {}
+  })();
+</script>
+
+{{ partialCached "head/css.html" . }}
+{{ partialCached "head/js.html" . }}
+<noscript><style>.email-reveal-btn{display:none!important}</style></noscript>

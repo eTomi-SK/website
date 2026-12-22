@@ -1,0 +1,18 @@
+{{- with .Params.downloads }}
+<section class="downloads-section" aria-labelledby="downloads-heading">
+  <h2 id="downloads-heading" class="section-title">Súbory na stiahnutie</h2>
+  <div class="download-list">
+    {{- range . }}
+      {{- partial "download-card.html" (dict
+        "page" $
+        "file" (.file | default .src | default .url)
+        "title" .title
+        "desc" (.desc | default .description)
+        "size" .size
+        "type" .type
+        "preview" .preview
+      ) -}}
+    {{- end }}
+  </div>
+</section>
+{{- end -}}
