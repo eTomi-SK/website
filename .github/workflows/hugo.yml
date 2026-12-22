@@ -46,11 +46,16 @@ jobs:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
           HUGO_ENVIRONMENT: production
           TZ: Europe/Bratislava
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: |
-          hugo \
-            --gc \
-            --minify \
-            --baseURL "${{ steps.pages.outputs.base_url }}/"
+          if [ -n "${PAGES_BASE_URL}" ]; then
+            BASE_URL="${PAGES_BASE_URL%/}/"
+            echo "Building with baseURL: ${BASE_URL}"
+            hugo --gc --minify --baseURL "${BASE_URL}"
+          else
+            echo "Building with baseURL from hugo.toml"
+            hugo --gc --minify
+          fi
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
